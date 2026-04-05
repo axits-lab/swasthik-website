@@ -2,7 +2,7 @@
 
 The official website for **Swastik Metal Industries**, a leading stockist and supplier of stainless steel, carbon steel, alloy steel, and non-ferrous metals based in Coimbatore, India. ISO 9001:2015 certified, serving industries across India since 2017.
 
-**Live:** [swastikmetalindustries.in](https://www.swastikmetalindustries.in)
+**Live:** [swastikmetalindustries.com](https://www.swastikmetalindustries.com)
 
 ## Tech Stack
 

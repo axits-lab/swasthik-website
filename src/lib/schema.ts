@@ -2,7 +2,7 @@
 
 import { COMPANY } from "@/data/company";
 
-const SITE_URL = "https://www.swastikmetalindustries.in";
+const SITE_URL = "https://www.swastikmetalindustries.com";
 
 export function organizationSchema() {
   return {

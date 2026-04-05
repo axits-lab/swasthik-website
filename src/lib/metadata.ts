@@ -2,7 +2,7 @@
 
 import type { Metadata } from "next";
 
-const SITE_URL = "https://www.swastikmetalindustries.in";
+const SITE_URL = "https://www.swastikmetalindustries.com";
 const SITE_NAME = "Swastik Metal Industries";
 const DEFAULT_DESCRIPTION =
   "Leading stockists and suppliers of stainless steel, carbon steel, alloy steel, and non-ferrous metals. ISO 9001:2015 certified. Serving industries across India since 2017.";

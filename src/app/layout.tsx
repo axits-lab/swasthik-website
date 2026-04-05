@@ -29,7 +29,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.swastikmetalindustries.in"),
+  metadataBase: new URL("https://www.swastikmetalindustries.com"),
   title: {
     default: "Swastik Metal Industries | Premium Metal Stockists & Suppliers in Coimbatore",
     template: "%s | Swastik Metal Industries",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     "industrial valves",
   ],
   alternates: {
-    canonical: "https://www.swastikmetalindustries.in",
+    canonical: "https://www.swastikmetalindustries.com",
   },
   openGraph: {
     type: "website",

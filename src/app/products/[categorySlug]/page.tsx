@@ -52,7 +52,7 @@ export default async function CategoryPage({ params }: PageProps) {
         name: category.name,
         description: category.description,
         image: category.image,
-        url: `https://www.swastikmetalindustries.in/products/${categorySlug}`,
+        url: `https://www.swastikmetalindustries.com/products/${categorySlug}`,
         category: "Industrial Metal Products",
       })} />
       <ProductListing categorySlug={categorySlug} />

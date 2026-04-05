@@ -5,7 +5,7 @@ import { BLOG_POSTS } from "@/data/blog";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://www.swastikmetalindustries.in";
+const BASE_URL = "https://www.swastikmetalindustries.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date().toISOString();
