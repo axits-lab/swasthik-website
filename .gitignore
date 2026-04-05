@@ -39,3 +39,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Loose project assets (not source code)
+*.zip
+*.avif
+*.jpeg
+*.png
+!src/**/*.png
+!public/**/*.png
+*.pdf
+!public/**/*.pdf
+.htaccess
+/SMI LOGO/
+/SS GRATTING/
+/Product picture replacement/
+/commercial railings/
+/data/
+/icons/
+/pdf's/
+Catalog Gasket.pdf
+catlog.pdf
+superbuild.zip
+swasthik-website-live.zip

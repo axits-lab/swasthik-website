@@ -3,7 +3,10 @@ import { Inter, Outfit, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import FloatingCTA from "@/components/ui/floating-cta";
 import { ThemeProvider } from "@/components/theme-provider";
+import { JsonLd } from "@/components/json-ld";
+import { organizationSchema, localBusinessSchema } from "@/lib/schema";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -26,8 +29,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.swastikmetalindustries.in"),
   title: {
-    default: "Swastik Metal Industries | Premium Metal Stockists & Suppliers",
+    default: "Swastik Metal Industries | Premium Metal Stockists & Suppliers in Coimbatore",
     template: "%s | Swastik Metal Industries",
   },
   description:
@@ -40,7 +44,18 @@ export const metadata: Metadata = {
     "non-ferrous metals",
     "Swastik Metal Industries",
     "Coimbatore metal supplier",
+    "SS pipes manufacturer",
+    "stainless steel flanges",
+    "industrial fittings supplier",
+    "metal stockist Coimbatore",
+    "stainless steel pipes",
+    "carbon steel pipes",
+    "alloy steel pipes",
+    "industrial valves",
   ],
+  alternates: {
+    canonical: "https://www.swastikmetalindustries.in",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -68,6 +83,10 @@ export default function RootLayout({
       className={`scroll-smooth ${inter.variable} ${outfit.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <JsonLd data={organizationSchema()} />
+        <JsonLd data={localBusinessSchema()} />
+      </head>
       <body className="antialiased bg-background text-foreground">
         <ThemeProvider
           attribute="class"
@@ -78,6 +97,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <Footer />
+          <FloatingCTA />
         </ThemeProvider>
       </body>
     </html>

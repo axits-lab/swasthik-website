@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useInView, type Variants } from "framer-motion";
+import Link from "next/link";
 import {
   Cylinder,
   LayoutGrid,
@@ -22,11 +23,13 @@ import {
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PRODUCT_CATEGORIES } from "@/data/products";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface ProductCategory {
   id: string;
+  slug: string;
   name: string;
   description: string;
   icon: React.ElementType;
@@ -40,6 +43,7 @@ interface ProductCategory {
 const productCategories: ProductCategory[] = [
   {
     id: "pipes-tubes",
+    slug: "pipe-tubes",
     name: "Pipes & Tubes",
     description: 'Stainless Steel, Carbon Steel, Alloy Steel. Sizes 1/2" to 24" NB',
     icon: Cylinder,
@@ -49,6 +53,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "sheets-plates",
+    slug: "sheet-plate",
     name: "Sheets & Plates",
     description: "SS Coils, Sheets & Plates. ASTM A312 TP grades",
     icon: LayoutGrid,
@@ -57,6 +62,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "bars-rods",
+    slug: "bars",
     name: "Bars & Rods",
     description: "Round, Square, Hex. 3mm to 75mm dia",
     icon: AlignJustify,
@@ -65,6 +71,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "flanges",
+    slug: "flanges",
     name: "Flanges",
     description: "Weldneck, Slip-on, Blind, Socket Weld. Class 150# to 2500#",
     icon: CircleDot,
@@ -73,6 +80,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "buttweld-fittings",
+    slug: "buttweld-fittings",
     name: "Buttweld Fittings",
     description: 'Elbow, Tee, Reducer, Cross. 1/4" to 32" NB',
     icon: Settings2,
@@ -80,8 +88,9 @@ const productCategories: ProductCategory[] = [
     accentTo: "#C0392B",
   },
   {
-    id: "screwed-fittings",
-    name: "Screwed Fittings",
+    id: "socket-weld-fittings",
+    slug: "socket-weld-fittings",
+    name: "Socket Weld Fittings",
     description: "Elbow, Tee, Union, Cross, Coupling. Class 3000# to 9000#",
     icon: Wrench,
     accentFrom: "#E85D26",
@@ -89,6 +98,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "ferrule-fittings",
+    slug: "ferrule-fittings",
     name: "Ferrule Fittings",
     description: "Nipples, Unions, Crosses, Adaptors, Reducers",
     icon: Droplets,
@@ -97,6 +107,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "dairy-fittings",
+    slug: "dairy-fittings",
     name: "Dairy Fittings",
     description: "TC Fittings, Valves, Clamps, Bends",
     icon: Milk,
@@ -105,6 +116,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "valves",
+    slug: "valves",
     name: "Valves",
     description: 'Ball, Butterfly, Gate, Globe, Check Valves. 1/4" to 60"',
     icon: Gauge,
@@ -114,6 +126,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "fasteners",
+    slug: "fasteners",
     name: "Fasteners",
     description: "Bolts, Nuts, Washers, Studs, Anchors",
     icon: Bolt,
@@ -122,6 +135,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "angle-channel",
+    slug: "angle-channel",
     name: "Angle / Channel",
     description: "Stainless Steel, Carbon Steel, Nickel alloys",
     icon: Triangle,
@@ -130,6 +144,7 @@ const productCategories: ProductCategory[] = [
   },
   {
     id: "non-ferrous",
+    slug: "non-ferrous-metal",
     name: "Non-Ferrous Metals",
     description: "Copper, Brass, Aluminium, Bronze",
     icon: Atom,
@@ -184,79 +199,81 @@ function ProductCard({ product }: ProductCardProps) {
   const Icon = product.icon;
 
   return (
-    <motion.div
-      variants={cardVariants}
-      whileHover={{ y: -6, scale: 1.02 }}
-      transition={{ type: "spring", stiffness: 280, damping: 20 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-[#0d0d0d] cursor-pointer transition-[border-color,box-shadow] duration-300 hover:border-[#E85D26]/40 hover:shadow-[0_8px_40px_-8px_rgba(232,93,38,0.22)]"
-    >
-      {/* Metallic sheen overlay on hover */}
-      <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-white/[0.035] via-transparent to-transparent rounded-2xl" />
-
-      {/* Top gradient icon area */}
-      <div
-        className="relative flex items-start justify-between px-5 pt-5 pb-4"
-        style={{
-          background: `linear-gradient(160deg, ${product.accentFrom}18 0%, transparent 60%)`,
-        }}
+    <Link href={`/products/${product.slug}`}>
+      <motion.div
+        variants={cardVariants}
+        whileHover={{ y: -6, scale: 1.02 }}
+        transition={{ type: "spring", stiffness: 280, damping: 20 }}
+        className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 dark:border-white/[0.06] bg-gradient-to-b from-gray-50 to-white dark:from-[#111111] dark:to-[#0d0d0d] cursor-pointer transition-[border-color,box-shadow] duration-300 hover:border-[#E85D26]/50 hover:shadow-[0_8px_40px_-8px_rgba(232,93,38,0.25),0_2px_12px_-2px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_8px_40px_-8px_rgba(232,93,38,0.22)] h-full shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]"
       >
-        {/* Icon container */}
+        {/* Metallic sheen overlay on hover */}
+        <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-[#E85D26]/[0.04] via-transparent to-transparent dark:from-white/[0.035] rounded-2xl" />
+
+        {/* Top gradient icon area */}
         <div
-          className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-200 dark:border-white/[0.08] bg-gray-100 dark:bg-[#161616] shadow-lg transition-all duration-300 group-hover:border-[#E85D26]/25 group-hover:shadow-[0_0_20px_-4px_rgba(232,93,38,0.28)]"
+          className="relative flex items-start justify-between px-5 pt-5 pb-4"
+          style={{
+            background: `linear-gradient(160deg, ${product.accentFrom}15 0%, transparent 60%)`,
+          }}
         >
-          <Icon
-            className="h-5 w-5 transition-all duration-300 group-hover:scale-110"
-            style={{ color: product.accentFrom }}
-            strokeWidth={1.6}
-          />
+          {/* Icon container */}
+          <div
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161616] shadow-sm transition-all duration-300 group-hover:border-[#E85D26]/30 group-hover:shadow-[0_0_20px_-4px_rgba(232,93,38,0.28)]"
+          >
+            <Icon
+              className="h-5 w-5 transition-all duration-300 group-hover:scale-110"
+              style={{ color: product.accentFrom }}
+              strokeWidth={1.6}
+            />
+          </div>
+
+          {/* Tag badge */}
+          {product.tag && (
+            <span
+              className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md"
+              style={{
+                background: `linear-gradient(90deg, ${product.accentFrom}, ${product.accentTo})`,
+              }}
+            >
+              {product.tag}
+            </span>
+          )}
         </div>
 
-        {/* Tag badge */}
-        {product.tag && (
-          <span
-            className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md"
-            style={{
-              background: `linear-gradient(90deg, ${product.accentFrom}, ${product.accentTo})`,
-            }}
-          >
-            {product.tag}
-          </span>
-        )}
-      </div>
+        {/* Card body */}
+        <div className="flex flex-1 flex-col px-5 pb-5 pt-1">
+          <h3 className="mb-2 text-[15px] font-bold tracking-tight text-gray-900 dark:text-white/90 transition-colors duration-300 group-hover:text-[#9B1B1B] dark:group-hover:text-white">
+            {product.name}
+          </h3>
+          <p className="flex-1 text-sm leading-relaxed text-gray-600 dark:text-white/42 transition-colors duration-300 group-hover:text-gray-700 dark:group-hover:text-white/60">
+            {product.description}
+          </p>
 
-      {/* Card body */}
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-1">
-        <h3 className="mb-2 text-[15px] font-bold tracking-tight text-gray-800 dark:text-white/90 transition-colors duration-300 group-hover:text-gray-900 dark:group-hover:text-white">
-          {product.name}
-        </h3>
-        <p className="flex-1 text-sm leading-relaxed text-gray-500 dark:text-white/42 transition-colors duration-300 group-hover:text-gray-600 dark:group-hover:text-white/60">
-          {product.description}
-        </p>
-
-        {/* Learn More link */}
-        <div className="mt-4 flex items-center gap-1.5">
-          <span
-            className="text-[13px] font-semibold transition-colors duration-300 group-hover:text-[#E85D26]"
-            style={{ color: `${product.accentFrom}99` }}
-          >
-            Learn More
-          </span>
-          <ArrowRight
-            className="h-3.5 w-3.5 translate-x-0 transition-all duration-300 group-hover:translate-x-1"
-            style={{ color: `${product.accentFrom}99` }}
-            strokeWidth={2.5}
-          />
+          {/* Learn More link */}
+          <div className="mt-4 flex items-center gap-1.5">
+            <span
+              className="text-[13px] font-semibold transition-colors duration-300"
+              style={{ color: product.accentFrom }}
+            >
+              Learn More
+            </span>
+            <ArrowRight
+              className="h-3.5 w-3.5 translate-x-0 transition-all duration-300 group-hover:translate-x-1"
+              style={{ color: product.accentFrom }}
+              strokeWidth={2.5}
+            />
+          </div>
         </div>
-      </div>
 
-      {/* Bottom accent bar */}
-      <div
-        className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full transition-all duration-500 ease-out group-hover:w-full"
-        style={{
-          background: `linear-gradient(90deg, ${product.accentFrom}, ${product.accentTo}, ${product.accentFrom})`,
-        }}
-      />
-    </motion.div>
+        {/* Bottom accent bar */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full transition-all duration-500 ease-out group-hover:w-full"
+          style={{
+            background: `linear-gradient(90deg, ${product.accentFrom}, ${product.accentTo}, ${product.accentFrom})`,
+          }}
+        />
+      </motion.div>
+    </Link>
   );
 }
 
@@ -274,7 +291,7 @@ export default function ProductsSection() {
   return (
     <section
       id="products"
-      className="relative overflow-hidden bg-white dark:bg-[#080808] py-24 md:py-32"
+      className="relative overflow-hidden bg-gray-50/50 dark:bg-[#080808] py-24 md:py-32"
     >
       {/* ── Background decoration ── */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -318,7 +335,7 @@ export default function ProductsSection() {
             </span>
           </h2>
 
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-gray-500 dark:text-white/48 md:text-lg">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-gray-600 dark:text-white/48 md:text-lg">
             From precision-engineered pipes to industrial-grade valves, we
             supply the complete spectrum of metal products — built to global
             standards, delivered with reliability.
@@ -365,6 +382,20 @@ export default function ProductsSection() {
           ))}
         </motion.div>
 
+        {/* ── View All Products ── */}
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/products"
+            className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#9B1B1B] to-[#E85D26] text-white text-sm font-semibold shadow-lg shadow-[#9B1B1B]/20 hover:shadow-xl hover:shadow-[#E85D26]/30 hover:brightness-110 transition-all duration-300"
+          >
+            View All {PRODUCT_CATEGORIES.length} Product Categories
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              strokeWidth={2.5}
+            />
+          </Link>
+        </div>
+
         {/* ── CTA Banner ── */}
         <motion.div
           ref={ctaRef}
@@ -405,7 +436,7 @@ export default function ProductsSection() {
               <h3 className="mb-3 text-2xl font-bold text-gray-900 dark:text-white md:text-[1.9rem]">
                 Can&apos;t find what you&apos;re looking for?
               </h3>
-              <p className="mx-auto mb-8 max-w-lg text-base text-gray-500 dark:text-white/48">
+              <p className="mx-auto mb-8 max-w-lg text-base text-gray-600 dark:text-white/48">
                 We source and supply beyond our standard catalogue. Tell us your
                 specifications and our team will respond within 24 hours.
               </p>
@@ -430,7 +461,7 @@ export default function ProductsSection() {
                   <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 </Button>
 
-                <span className="text-xs text-gray-300 dark:text-white/25">or</span>
+                <span className="text-xs text-gray-400 dark:text-white/25">or</span>
 
                 <a
                   href="tel:+919876543210"

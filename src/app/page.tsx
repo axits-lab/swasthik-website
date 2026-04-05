@@ -1,39 +1,29 @@
 "use client";
 
-import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import Hero from "@/components/sections/hero";
-import About from "@/components/sections/about";
-import Products from "@/components/sections/products";
-import WhyUs from "@/components/sections/why-us";
-import Industries from "@/components/sections/industries";
-import Stats from "@/components/sections/stats";
-import Contact from "@/components/sections/contact";
+import TrustBar from "@/components/sections/trust-bar";
+
+// Lazy load below-fold sections — reduces initial JS bundle significantly
+const ProductCategories = dynamic(() => import("@/components/sections/product-categories"), { ssr: false });
+const WhyUs = dynamic(() => import("@/components/sections/why-us"), { ssr: false });
+const Industries = dynamic(() => import("@/components/sections/industries"), { ssr: false });
+const ManufacturingProcess = dynamic(() => import("@/components/sections/manufacturing-process"), { ssr: false });
+const ClientLogos = dynamic(() => import("@/components/sections/client-logos"), { ssr: false });
+const CertificationsSection = dynamic(() => import("@/components/sections/certifications-section"), { ssr: false });
+const Contact = dynamic(() => import("@/components/sections/contact"), { ssr: false });
 
 export default function Home() {
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const anchor = target.closest('a[href^="#"]');
-      if (anchor) {
-        e.preventDefault();
-        const id = anchor.getAttribute("href")?.slice(1);
-        if (id) {
-          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    };
-    document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
-  }, []);
-
   return (
     <main className="relative overflow-hidden">
       <Hero />
-      <About />
-      <Products />
+      <TrustBar />
+      <ProductCategories />
       <WhyUs />
       <Industries />
-      <Stats />
+      <ManufacturingProcess />
+      <ClientLogos />
+      <CertificationsSection />
       <Contact />
     </main>
   );

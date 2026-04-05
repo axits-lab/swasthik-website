@@ -1,316 +1,409 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
-import { motion, useInView, animate } from "framer-motion";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ArrowRight, ChevronDown, MessageSquare } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Spotlight } from "@/components/ui/spotlight";
+import React, { useState, useEffect, useCallback, useRef, memo } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, ArrowRight, MessageSquare } from "lucide-react";
 
-interface SplitTextProps {
+interface HeroSlide {
+  background: string;
+  objectPosition?: string;
+  tagline: string;
+  products: { image: string; label: string }[];
+}
+
+const SLIDES: HeroSlide[] = [
+  {
+    background: "/images/hero/slide-1-desktop.jpg?v=3",
+    tagline: "India\u2019s most reliable stockist and supplier of stainless steel",
+    products: [
+      { image: "/images/products/sheet-plate.jpg", label: "Sheets & Coils" },
+      { image: "/images/products/pipe-tubes.jpg", label: "Pipes & Tubes" },
+      { image: "/images/products/flanges.jpg", label: "Flanges" },
+      { image: "/images/products/valves.jpg", label: "Valves & Fittings" },
+    ],
+  },
+  {
+    background: "/images/hero/slide-2-desktop.jpg?v=3",
+    objectPosition: "top",
+    tagline: "Premium quality pipes, flanges, fittings & valves for every industry",
+    products: [
+      { image: "/images/products/buttweld-fittings.jpg", label: "Buttweld Fittings" },
+      { image: "/images/products/bars.jpg", label: "Bars & Rods" },
+      { image: "/images/products/ferrule-fittings.jpg", label: "Ferrule Fittings" },
+      { image: "/images/products/gaskets.jpg", label: "Gaskets" },
+    ],
+  },
+  {
+    background: "/images/hero/slide-3-desktop.jpg?v=2",
+    tagline: "ISO 9001:2015 certified \u2014 delivering excellence since 2017",
+    products: [
+      { image: "/images/products/pipe-tubes.jpg", label: "Pipes & Tubes" },
+      { image: "/images/products/sheet-plate.jpg", label: "Sheets & Plates" },
+      { image: "/images/products/flanges.jpg", label: "Flanges" },
+      { image: "/images/products/valves.jpg", label: "Valves" },
+    ],
+  },
+  {
+    background: "/images/hero/slide-4-desktop.jpg",
+    tagline: "Bulk supply of SS coils, sheets & plates for large-scale projects",
+    products: [
+      { image: "/images/products/steel-coils.jpg", label: "SS Coils" },
+      { image: "/images/products/sheet-plate.jpg", label: "Sheets & Plates" },
+      { image: "/images/products/screwed-fittings.jpg", label: "Socket Weld Fittings" },
+      { image: "/images/products/railings-turnkey-projects.jpg", label: "Railings" },
+    ],
+  },
+  {
+    background: "/images/hero/slide-5-desktop.jpg",
+    tagline: "Trusted by India\u2019s leading industries for critical metal supply",
+    products: [
+      { image: "/images/products/flanges.jpg", label: "Flanges" },
+      { image: "/images/products/buttweld-fittings.jpg", label: "Fittings" },
+      { image: "/images/products/valves.jpg", label: "Valves" },
+      { image: "/images/products/pipe-tubes.jpg", label: "Pipes & Tubes" },
+    ],
+  },
+];
+
+const DURATION = 5000; // Faster: 5s instead of 6s
+
+/* ─── Optimized: CSS-only word animation (no filter: blur) ────────────────── */
+
+const wordVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, delay: 0.1 + i * 0.04, ease: [0.22, 1, 0.36, 1] as const },
+  }),
+};
+
+const AnimatedWords = memo(function AnimatedWords({
+  text,
+  className,
+}: {
   text: string;
   className?: string;
-  charClassName?: string;
-  charStyle?: React.CSSProperties;
-}
-
-const SplitText = React.forwardRef<HTMLSpanElement, SplitTextProps>(
-  function SplitText({ text, className, charClassName, charStyle }, ref) {
-    return (
-      <span ref={ref} className={className} aria-label={text}>
-        {text.split("").map((char, i) => (
-          <span
-            key={i}
-            className={cn("inline-block", charClassName)}
-            data-char
-            style={{ willChange: "transform, opacity", ...charStyle }}
-          >
-            {char === " " ? "\u00A0" : char}
-          </span>
-        ))}
-      </span>
-    );
-  }
-);
-SplitText.displayName = "SplitText";
-
-function AnimatedCounter({ to, suffix = "", duration = 2.2 }: { to: number; suffix?: string; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    if (!inView || started || !ref.current) return;
-    setStarted(true);
-    const node = ref.current;
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate(value) {
-        node.textContent = `${Math.round(value)}${suffix}`;
-      },
-    });
-    return () => controls.stop();
-  }, [inView, started, to, duration, suffix]);
-
-  return <span ref={ref}>0{suffix}</span>;
-}
-
-function FloatingShape({ size = 80, x, y, delay = 0, duration = 8, shape = "circle" }: {
-  size?: number; x: number; y: number; delay?: number; duration?: number; shape?: "circle" | "ring" | "pill";
 }) {
-  const baseClass =
-    shape === "ring"
-      ? "rounded-full border-2 border-orange-500/20 bg-transparent"
-      : shape === "pill"
-        ? "rounded-full bg-gradient-to-br from-white/5 to-white/[0.02]"
-        : "rounded-full bg-gradient-to-br from-orange-500/10 to-red-700/5";
-
+  const words = text.split(" ");
   return (
-    <motion.div
-      className={cn("absolute pointer-events-none", baseClass)}
-      style={{ width: size, height: shape === "pill" ? size * 0.3 : size, left: `${x}%`, top: `${y}%`, filter: "blur(0.5px)" }}
-      animate={{ y: [0, -24, 0], x: [0, 8, 0], rotate: shape === "pill" ? [0, 15, 0] : [0, 360], scale: [1, 1.05, 1] }}
-      transition={{ duration, delay, repeat: Infinity, ease: "easeInOut", rotate: { duration: duration * 4, repeat: Infinity, ease: "linear" } }}
-    />
-  );
-}
-
-function TextGenerateEffect({ text, className, delay = 1.4 }: { text: string; className?: string; delay?: number }) {
-  return (
-    <p className={className} aria-label={text}>
-      {text.split(" ").map((word, i) => (
+    <span className={className}>
+      {words.map((word, i) => (
         <motion.span
-          key={i}
-          className="inline-block mr-[0.3em]"
-          initial={{ opacity: 0, filter: "blur(10px)", y: 8 }}
-          animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          transition={{ duration: 0.5, delay: delay + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+          key={`${word}-${i}`}
+          className="inline-block mr-[0.28em] will-change-transform"
+          variants={wordVariants}
+          initial="hidden"
+          animate="visible"
+          custom={i}
         >
           {word}
         </motion.span>
       ))}
-    </p>
+    </span>
   );
-}
+});
 
-function MovingBorderButton({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
+/* ─── Optimized: No infinite float animation, GPU-accelerated ─────────────── */
+
+const FloatingProduct = memo(function FloatingProduct({
+  image,
+  label,
+  delay,
+  index,
+}: {
+  image: string;
+  label: string;
+  delay: number;
+  index: number;
+}) {
   return (
-    <motion.button
-      onClick={onClick}
-      className="relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-gray-900 dark:text-white font-semibold text-sm overflow-hidden group"
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+    <motion.div
+      initial={{ opacity: 0, y: 40, scale: 0.7 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={`flex flex-col items-center gap-2 will-change-transform ${index >= 3 ? "hidden sm:flex" : ""}`}
     >
-      <span className="absolute inset-0 rounded-full p-px">
-        <motion.span
-          className="absolute inset-0 rounded-full"
-          style={{ background: "conic-gradient(from 0deg, transparent 0deg, #f97316 60deg, #ef4444 120deg, transparent 180deg)" }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+      <div className="relative w-[22vw] h-[22vw] sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 xl:w-48 xl:h-48 rounded-full overflow-hidden border-[3px] border-white/30 shadow-[0_20px_60px_rgba(0,0,0,0.5)] bg-white group hover:scale-110 hover:border-[#E85D26]/50 transition-transform duration-500 cursor-pointer">
+        <Image
+          src={image}
+          alt={label}
+          fill
+          className={`${image.includes("gate-valve") ? "object-contain p-3" : image.includes("valves.jpg") ? "object-contain" : "object-cover"} group-hover:scale-110 transition-transform duration-700`}
+          sizes="(max-width: 640px) 22vw, (max-width: 768px) 112px, (max-width: 1024px) 144px, 192px"
         />
-        <span className="absolute inset-px rounded-full bg-white dark:bg-zinc-950" />
+      </div>
+      <span className="text-white/70 text-[11px] sm:text-xs font-medium text-center drop-shadow-lg hidden sm:block tracking-wide">
+        {label}
       </span>
-      <span className="absolute inset-0 rounded-full border border-gray-300 dark:border-white/20 group-hover:border-orange-500/60 transition-colors duration-300" />
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
-    </motion.button>
+    </motion.div>
   );
-}
+});
 
-function BackgroundBeams() {
+/* ─── Slide progress bar (memoized) ───────────────────────────────────────── */
+
+const SlideProgress = memo(function SlideProgress({
+  active,
+  total,
+  duration,
+  onSelect,
+}: {
+  active: number;
+  total: number;
+  duration: number;
+  onSelect: (i: number) => void;
+}) {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <svg className="absolute w-full h-full opacity-10 dark:opacity-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="rg1" cx="20%" cy="30%" r="60%"><stop offset="0%" stopColor="#f97316" stopOpacity="0.15" /><stop offset="100%" stopColor="transparent" stopOpacity="0" /></radialGradient>
-          <radialGradient id="rg2" cx="80%" cy="70%" r="50%"><stop offset="0%" stopColor="#ef4444" stopOpacity="0.1" /><stop offset="100%" stopColor="transparent" stopOpacity="0" /></radialGradient>
-          <linearGradient id="bl1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#f97316" stopOpacity="0" /><stop offset="50%" stopColor="#f97316" stopOpacity="0.4" /><stop offset="100%" stopColor="#f97316" stopOpacity="0" /></linearGradient>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#rg1)" />
-        <rect width="100%" height="100%" fill="url(#rg2)" />
-        {Array.from({ length: 12 }).map((_, i) => (
-          <line key={i} x1={-200 + i * 150} y1="0" x2={400 + i * 150} y2="900" stroke="url(#bl1)" strokeWidth="1" strokeOpacity={0.15 + (i % 3) * 0.05} />
-        ))}
-      </svg>
-      <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.03]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
+    <div className="flex items-center gap-2.5">
+      {Array.from({ length: total }).map((_, i) => (
+        <button
+          key={i}
+          onClick={() => onSelect(i)}
+          className="group relative h-8 flex items-center"
+          aria-label={`Slide ${i + 1}`}
+        >
+          <div className="relative h-[3px] w-8 sm:w-12 rounded-full overflow-hidden bg-white/15">
+            {i === active && (
+              <motion.div
+                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#E85D26] to-[#F07B3F] will-change-transform"
+                initial={{ width: "0%" }}
+                animate={{ width: "100%" }}
+                transition={{ duration: duration / 1000, ease: "linear" }}
+                key={`progress-${active}`}
+              />
+            )}
+            {i < active && <div className="absolute inset-0 bg-white/40 rounded-full" />}
+          </div>
+        </button>
+      ))}
     </div>
   );
-}
+});
+
+/* ─── Background slide transition variants ────────────────────────────────── */
+
+// Use "sync" crossfade instead of "wait" — both images overlap for smooth transition
+const bgVariants = {
+  enter: { opacity: 0 },
+  center: { opacity: 1, transition: { duration: 0.8, ease: "easeOut" as const } },
+  exit: { opacity: 0, transition: { duration: 0.6, ease: "easeIn" as const } },
+};
+
+const contentVariants = {
+  enter: { opacity: 0, y: 20 },
+  center: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const } },
+  exit: { opacity: 0, y: -10, transition: { duration: 0.3 } },
+};
+
+/* ─── Main Hero Component ─────────────────────────────────────────────────── */
 
 export default function HeroSection() {
-  const headingRef = useRef<HTMLDivElement>(null);
-  const line1Ref = useRef<HTMLSpanElement>(null);
-  const line2Ref = useRef<HTMLSpanElement>(null);
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  useGSAP(() => {
-    const line1Chars = line1Ref.current?.querySelectorAll("[data-char]");
-    const line2Chars = line2Ref.current?.querySelectorAll("[data-char]");
-    if (!line1Chars || !line2Chars) return;
+  const next = useCallback(() => {
+    setCurrent((c) => (c + 1) % SLIDES.length);
+  }, []);
+  const prev = useCallback(() => {
+    setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length);
+  }, []);
 
-    gsap.timeline({ delay: 0.2 })
-      .from(Array.from(line1Chars), {
-        y: 100, opacity: 0, rotationX: -90, transformOrigin: "50% 100%",
-        stagger: 0.022, duration: 0.8, ease: "back.out(1.7)",
-      })
-      .from(Array.from(line2Chars), {
-        y: 100, opacity: 0, rotationX: -90, transformOrigin: "50% 100%",
-        stagger: 0.022, duration: 0.8, ease: "back.out(1.7)",
-      }, "-=0.55");
-  }, { scope: headingRef });
+  // Autoplay
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(next, DURATION);
+    return () => clearInterval(timer);
+  }, [current, paused, next]);
 
-  const stats = [
-    { value: 9, suffix: "+", label: "Years Experience" },
-    { value: 500, suffix: "+", label: "Products" },
-    { value: 1000, suffix: "+", label: "Clients Served" },
-    { value: 28, suffix: "", label: "States · Pan India" },
-  ];
+  // Touch/swipe handling with proper threshold
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  }, []);
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      const dx = touchStartX.current - e.changedTouches[0].clientX;
+      const dy = touchStartY.current - e.changedTouches[0].clientY;
+      // Only trigger if horizontal swipe is dominant and > 40px
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        dx > 0 ? next() : prev();
+      }
+    },
+    [next, prev]
+  );
+
+  const slide = SLIDES[current];
+  // Preload next slide image
+  const nextSlide = SLIDES[(current + 1) % SLIDES.length];
 
   return (
-    <section id="home" className="relative min-h-screen flex flex-col bg-gray-100 dark:bg-zinc-950 overflow-hidden">
-      {/* Background video — industrial/welding ambiance */}
-      <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover opacity-[0.35] dark:opacity-[0.4]"
-          poster="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1920&q=80"
+    <section
+      id="home"
+      className="relative min-h-[85vh] md:min-h-screen flex flex-col bg-zinc-950 overflow-hidden touch-pan-y"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      {/* Background — crossfade mode (not "wait") for instant transitions */}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={current}
+          variants={bgVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          className="absolute inset-0 z-0 will-change-[opacity]"
         >
-          <source
-            src="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4"
-            type="video/mp4"
+          <Image
+            src={slide.background}
+            alt="Industrial steel manufacturing"
+            fill
+            className="object-cover"
+            style={{ objectPosition: slide.objectPosition || "center" }}
+            priority={current <= 1}
+            sizes="100vw"
+            quality={75}
           />
-        </video>
-        {/* Soft gradient to keep text readable — mostly transparent in center */}
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-100/40 via-transparent to-gray-100/60 dark:from-zinc-950/50 dark:via-transparent dark:to-zinc-950/70" />
-      </div>
-
-      <BackgroundBeams />
-      <div className="absolute inset-0 dark:block hidden pointer-events-none" style={{ background: "radial-gradient(ellipse 80% 60% at 50% 40%, transparent 40%, rgba(0,0,0,0.5) 100%)" }} />
-      <div className="absolute inset-0 z-10 opacity-30 dark:opacity-100">
-        <Spotlight className="w-full h-full" fill="rgba(249,115,22,0.6)" />
-      </div>
-
-      {/* Floating shapes — subtle in light mode */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 opacity-30 dark:opacity-100" aria-hidden="true">
-        <FloatingShape shape="ring" size={220} x={-6} y={10} delay={0} duration={9} />
-        <FloatingShape shape="ring" size={140} x={85} y={5} delay={1.5} duration={11} />
-        <FloatingShape shape="circle" size={60} x={8} y={55} delay={2} duration={7} />
-        <FloatingShape shape="circle" size={40} x={90} y={60} delay={0.5} duration={8} />
-        <FloatingShape shape="pill" size={180} x={70} y={20} delay={3} duration={10} />
-        <FloatingShape shape="pill" size={120} x={15} y={78} delay={1} duration={12} />
-        <FloatingShape shape="ring" size={300} x={60} y={50} delay={4} duration={15} />
-        <div className="absolute rounded-full" style={{ width: 600, height: 600, left: "-15%", top: "-20%", background: "radial-gradient(circle, rgba(249,115,22,0.05) 0%, transparent 70%)", filter: "blur(40px)" }} />
-        <div className="absolute rounded-full" style={{ width: 500, height: 500, right: "-10%", bottom: "0%", background: "radial-gradient(circle, rgba(239,68,68,0.07) 0%, transparent 70%)", filter: "blur(40px)" }} />
-      </div>
-
-      <div className="relative z-20 flex flex-col flex-1 items-center justify-center px-4 sm:px-6 lg:px-8 pt-24 pb-8">
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="mb-6">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400 text-xs font-semibold uppercase tracking-widest">
-            <span className="size-1.5 rounded-full bg-orange-400 animate-pulse" />
-            ISO 9001:2015 Certified · CE Certified
-          </span>
         </motion.div>
+      </AnimatePresence>
 
-        <div ref={headingRef} className="text-center mb-6" style={{ perspective: "1000px" }}>
-          <div className="overflow-hidden mb-1">
-            <SplitText
-              ref={line1Ref}
-              text="Precision Metals."
-              className="block text-[clamp(3rem,9vw,7.5rem)] font-black leading-[0.9] tracking-tight text-gray-900 dark:text-white"
-            />
-          </div>
-          <div className="overflow-hidden">
-            <SplitText
-              ref={line2Ref}
-              text="Industrial Strength."
-              className="block text-[clamp(3rem,9vw,7.5rem)] font-black leading-[0.9] tracking-tight"
-              charClassName="bg-gradient-to-r from-orange-500 via-red-500 to-red-700 bg-clip-text text-transparent"
-              charStyle={{ WebkitTextFillColor: "transparent" }}
-            />
-          </div>
+      {/* Preload next slide */}
+      <link rel="preload" as="image" href={nextSlide.background} />
+
+      {/* Overlays — simplified: clean dark overlay, no bottom fade-to-white */}
+      <div className="absolute inset-0 z-[1] pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+      </div>
+
+      {/* Floating Glow — hidden on mobile for performance */}
+      <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden hidden md:block">
+        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#E85D26]/[0.06] blur-[120px]" />
+        <div className="absolute -bottom-48 -right-48 w-[500px] h-[500px] rounded-full bg-[#9B1B1B]/[0.05] blur-[150px]" />
+      </div>
+
+      {/* Decorative Side Line — desktop only */}
+      <div className="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 z-[3] pointer-events-none">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-px h-16 bg-gradient-to-b from-transparent via-[#E85D26]/40 to-transparent" />
+          <div className="w-1.5 h-1.5 rounded-full bg-[#E85D26] animate-pulse" />
+          <div className="w-px h-16 bg-gradient-to-b from-transparent via-white/10 to-transparent" />
         </div>
+      </div>
 
-        <div className="max-w-2xl text-center mb-10">
-          <TextGenerateEffect
-            text="Premium stockists and suppliers of stainless steel, carbon steel & alloy metals serving industries across India since 2017."
-            className="text-[clamp(0.95rem,2vw,1.15rem)] text-gray-600 dark:text-zinc-400 leading-relaxed font-medium"
-            delay={1.4}
-          />
-        </div>
-
-        <motion.div className="flex flex-col sm:flex-row items-center gap-4" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 2.0 }}>
-          <motion.a
-            href="#products"
-            className="group relative inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-sm font-bold text-white overflow-hidden shadow-lg shadow-orange-600/25"
-            whileHover={{ scale: 1.05, boxShadow: "0 20px 60px -10px rgba(249,115,22,0.5)" }}
-            whileTap={{ scale: 0.97 }}
+      {/* Main Content */}
+      <div className="relative z-10 flex flex-col flex-1 items-center justify-center px-4 sm:px-6 pt-40 md:pt-48 pb-20">
+        {/* Company Badge */}
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={`badge-${current}`}
+            variants={contentVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="mb-6"
           >
-            <span className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(135deg, #f97316 0%, #ef4444 50%, #dc2626 100%)" }} />
-            <span className="relative z-10 flex items-center gap-2.5">
-              Explore Products
-              <ArrowRight className="size-4" strokeWidth={2.5} />
+            <span className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[#E85D26]/30 bg-[#E85D26]/10 backdrop-blur-md text-[#E85D26] text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E85D26] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E85D26]" />
+              </span>
+              Swastik Metal Industries
             </span>
-          </motion.a>
-          <MovingBorderButton onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
-            <MessageSquare className="size-4" strokeWidth={2} />
-            Get a Quote
-          </MovingBorderButton>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
 
-        <motion.p
-          className="mt-8 text-xs text-gray-400 dark:text-zinc-600 uppercase tracking-widest"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.5, duration: 0.8 }}
-        >
-          Trusted by industries across India — Foods · Chemicals · Power · Petrochemicals
-        </motion.p>
+        {/* Floating Products */}
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={`products-${current}`}
+            variants={contentVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6 lg:gap-10 px-2 mb-8 md:mb-12"
+          >
+            {slide.products.map((product, i) => (
+              <FloatingProduct
+                key={product.label}
+                image={product.image}
+                label={product.label}
+                delay={0.1 + i * 0.08}
+                index={i}
+              />
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Tagline */}
+        <AnimatePresence mode="popLayout">
+          <motion.h1
+            key={`tagline-${current}`}
+            variants={contentVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="mb-4 text-center"
+          >
+            <AnimatedWords
+              text={slide.tagline}
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-[3.5rem] font-black leading-[1.1] tracking-[-0.02em] text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
+            />
+          </motion.h1>
+        </AnimatePresence>
+
+        {/* Stats — no motion, just CSS fade */}
+        <p className="text-white/50 text-sm sm:text-base tracking-wide mb-10 text-center animate-[fadeIn_0.6s_ease_0.8s_both]">
+          ISO 9001:2015 Certified &bull; 500+ Products &bull; Pan-India Delivery
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="flex flex-col sm:flex-row items-center gap-4 animate-[fadeIn_0.7s_ease_0.9s_both]">
+          <Link
+            href="/products"
+            className="group relative inline-flex items-center gap-3 px-9 py-4 rounded-lg text-sm font-bold text-white overflow-hidden bg-gradient-to-r from-[#E85D26] to-[#9B1B1B] shadow-[0_8px_32px_rgba(232,93,38,0.35)] hover:shadow-[0_12px_48px_rgba(232,93,38,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
+          >
+            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:translate-x-full transition-transform duration-700" />
+            <span className="relative flex items-center gap-2">
+              Explore Products
+              <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform duration-300" strokeWidth={2.5} />
+            </span>
+          </Link>
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-3 px-9 py-4 rounded-lg text-sm font-bold text-white/90 border border-white/15 bg-white/[0.04] backdrop-blur-md hover:bg-white/[0.08] hover:border-white/25 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
+          >
+            <MessageSquare className="size-4" strokeWidth={2} /> Get a Quote
+          </Link>
+        </div>
       </div>
 
-      {/* Stats bar */}
-      <motion.div className="relative z-20 w-full" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 2.2 }}>
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-gray-300 dark:via-white/10 to-transparent" />
-        <div className="w-full bg-gray-50/90 dark:bg-black/50 backdrop-blur-md">
-          <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 2.4 + i * 0.1 }}
-                className={cn(
-                  "flex flex-col items-center gap-1 px-6 py-5",
-                  i < 3 && "border-r border-gray-200 dark:border-white/[0.06]",
-                  i < 2 && "border-b border-gray-200 dark:border-white/[0.06] lg:border-b-0"
-                )}
-              >
-                <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">
-                  <AnimatedCounter to={stat.value} suffix={stat.suffix} duration={2.2} />
-                </span>
-                <span className="text-[10px] sm:text-xs font-semibold text-gray-500 dark:text-zinc-500 uppercase tracking-[0.15em] text-center">{stat.label}</span>
-              </motion.div>
-            ))}
-          </div>
+      {/* Bottom Bar */}
+      <div className="relative z-10 pb-8 bg-gradient-to-t from-black via-black/95 to-transparent">
+        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-5 mx-8" />
+        <div className="flex items-center justify-center gap-5">
+          <button
+            onClick={prev}
+            className="group flex items-center justify-center w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md text-white/50 hover:text-white hover:border-white/20 hover:bg-white/[0.08] active:scale-95 transition-all duration-200"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <SlideProgress active={current} total={SLIDES.length} duration={DURATION} onSelect={setCurrent} />
+          <button
+            onClick={next}
+            className="group flex items-center justify-center w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md text-white/50 hover:text-white hover:border-white/20 hover:bg-white/[0.08] active:scale-95 transition-all duration-200"
+            aria-label="Next slide"
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-[8.5rem] sm:bottom-24 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 3, duration: 0.8 }}
-      >
-        <span className="text-[10px] text-gray-400 dark:text-zinc-600 uppercase tracking-[0.2em] font-medium">Scroll</span>
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}>
-          <ChevronDown className="size-5 text-gray-400 dark:text-zinc-600" strokeWidth={1.5} />
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

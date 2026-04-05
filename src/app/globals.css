@@ -132,8 +132,14 @@
     box-sizing: border-box;
   }
   html {
+    font-size: 19.2px; /* ~20% increase from default 16px for improved readability */
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 768px) {
+    html {
+      font-size: 17.6px; /* ~20% increase from ~14.67px mobile baseline */
+    }
   }
   body {
     @apply bg-background text-foreground;
@@ -146,7 +152,7 @@
     font-family: var(--font-outfit, var(--font-inter, sans-serif));
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.15;
+    line-height: 1.2;
   }
   ::selection {
     background-color: color-mix(in srgb, var(--brand-red) 35%, transparent);
@@ -179,6 +185,10 @@
   from { opacity: 0; transform: translateY(32px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @keyframes shimmer {
   0% { background-position: -200% center; }
   100% { background-position: 200% center; }
@@ -201,6 +211,10 @@
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-badges {
+  animation: marquee 25s linear infinite;
 }
 
 @property --gradient-angle {
@@ -277,6 +291,89 @@
 }
 
 .font-heading { font-family: var(--font-outfit, var(--font-inter, sans-serif)); }
+
+/* ── Design Tokens ──────────────────────────────────────────────────────────── */
+
+/* Extended brand palette */
+:root {
+  --brand-red-50: #fef2f2;
+  --brand-red-100: #fee2e2;
+  --brand-red-200: #fecaca;
+  --brand-red-300: #d66;
+  --brand-red-400: #b34;
+  --brand-red-500: #8B1A1A;
+  --brand-red-600: #7a1717;
+  --brand-red-700: #611212;
+  --brand-red-800: #4a0e0e;
+  --brand-red-900: #360a0a;
+
+  --brand-orange-50: #fff7ed;
+  --brand-orange-100: #ffedd5;
+  --brand-orange-200: #fed7aa;
+  --brand-orange-300: #f5a366;
+  --brand-orange-400: #f08040;
+  --brand-orange-500: #E85D26;
+  --brand-orange-600: #D4531E;
+  --brand-orange-700: #b24318;
+  --brand-orange-800: #8e3513;
+  --brand-orange-900: #6d290f;
+
+  --metal-50: #fafaf9;
+  --metal-100: #f5f5f4;
+  --metal-200: #e7e5e4;
+  --metal-300: #d6d3d1;
+  --metal-400: #a8a29e;
+  --metal-500: #78716c;
+  --metal-600: #57534e;
+  --metal-700: #44403c;
+  --metal-800: #292524;
+  --metal-900: #1c1917;
+  --metal-950: #0c0a09;
+
+  /* Semantic spacing */
+  --section-y: clamp(4rem, 8vw, 8rem);
+  --section-x: clamp(1rem, 4vw, 2rem);
+  --container-max: 80rem;
+}
+
+/* Typography scale (~20% larger) */
+.text-display-xl {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.text-display-lg {
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.text-display-md {
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.text-display-sm {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.text-body-lg {
+  font-size: 1.35rem;
+  line-height: 1.7;
+}
+.text-body {
+  font-size: 1.2rem;
+  line-height: 1.65;
+}
+.text-body-sm {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.text-caption {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
