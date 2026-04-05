@@ -30,15 +30,24 @@ jobs:
         run: |
           cd out
           zip -r ../archive.zip .
-          cd ..
 
-      - name: Upload archive to Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_HOST }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT || 21 }}
-          local-dir: ./out/
-          server-dir: ./
-          dangerous-clean-slate: false
+      - name: Upload zip and extract on server
+        run: |
+          sudo apt-get install -y lftp
+          lftp -u "${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }}" ${{ secrets.FTP_HOST }} <<EOF
+          set ssl:verify-certificate no
+          put archive.zip
+          put extract.php
+          bye
+          EOF
+          curl -s -o /dev/null -w "%{http_code}" "https://swastikmetalindustries.com/extract.php?key=${{ secrets.EXTRACT_KEY }}"
+
+      - name: Verify extraction
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://swastikmetalindustries.com/extract.php?key=${{ secrets.EXTRACT_KEY }}")
+          if [ "$STATUS" = "200" ]; then
+            echo "Extraction completed successfully"
+          else
+            echo "Extraction may have failed with status: $STATUS"
+            exit 1
+          fi
