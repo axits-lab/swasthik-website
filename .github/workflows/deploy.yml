@@ -31,23 +31,25 @@ jobs:
           cd out
           zip -r ../archive.zip .
 
-      - name: Upload zip and extract on server
+      - name: Upload and extract on server
         run: |
-          sudo apt-get install -y lftp
-          lftp -u "${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }}" ${{ secrets.FTP_HOST }} <<EOF
-          set ssl:verify-certificate no
-          put archive.zip
-          put extract.php
-          bye
-          EOF
-          curl -s -o /dev/null -w "%{http_code}" "https://swastikmetalindustries.com/extract.php?key=${{ secrets.EXTRACT_KEY }}"
+          # Upload archive.zip via FTP using curl
+          curl -T archive.zip ftp://${{ secrets.FTP_HOST }}/ \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}"
 
-      - name: Verify extraction
-        run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://swastikmetalindustries.com/extract.php?key=${{ secrets.EXTRACT_KEY }}")
+          # Upload extract.php via FTP using curl
+          curl -T extract.php ftp://${{ secrets.FTP_HOST }}/ \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}"
+
+          # Trigger extraction
+          RESPONSE=$(curl -s -w "\n%{http_code}" "https://swastikmetalindustries.com/extract.php?key=${{ secrets.EXTRACT_KEY }}")
+          STATUS=$(echo "$RESPONSE" | tail -1)
+          BODY=$(echo "$RESPONSE" | head -1)
+          echo "Response: $BODY (HTTP $STATUS)"
+
           if [ "$STATUS" = "200" ]; then
-            echo "Extraction completed successfully"
+            echo "Deploy successful!"
           else
-            echo "Extraction may have failed with status: $STATUS"
+            echo "Extraction failed with status: $STATUS"
             exit 1
           fi
