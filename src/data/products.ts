@@ -1539,17 +1539,13 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     slug: "exterior-hpl-cladding",
     name: "Exterior HPL Cladding",
     shortName: "HPL Cladding",
-    titlePrefix: "KENESSTA",
+    titlePrefix: "",
     description:
-      "Premium KENESSTA HPL Exterior cladding — UV resistant, weather proof high pressure laminate sheets in 13 natural wood-grain designs for facades, balconies, gates, ceilings, and elevations.",
+      "Premium exterior HPL cladding — UV resistant, weather proof high pressure laminate sheets in 13 natural wood-grain designs for facades, balconies, gates, ceilings, and elevations.",
     detailedDescription:
-      "KENESSTA HPL Exterior is a premium collection of High Pressure Laminates (HPL) engineered for life-long beauty and elegance — the architects' first choice for exterior cladding. Sheets are available in 8ft x 4ft and 10ft x 4ft sizes (customized lengths on special request) in thicknesses from 3mm to 25mm, across 13 natural wood-grain designs (AI-611 to AI-623). Backed by a 30+ years trusted brand, KENESSTA HPL is 100% maintenance free, UV resistant, weather resistant, bacteria free, termite & fungus proof, and easy to install. Also available in FR (Fire Retardant) grade with a special core consisting of minimum 70% non-combustible minerals, tested to EN 438 standards.",
+      "Our exterior HPL range is a premium collection of High Pressure Laminates (HPL) engineered for life-long beauty and elegance — the architects' first choice for exterior cladding. Sheets are available in 8ft x 4ft and 10ft x 4ft sizes (customized lengths on special request) in thicknesses from 3mm to 25mm, across 13 natural wood-grain designs (AI-611 to AI-623). The laminates are 100% maintenance free, UV resistant, weather resistant, bacteria free, termite & fungus proof, and easy to install. Also available in FR (Fire Retardant) grade with a special core consisting of minimum 70% non-combustible minerals, tested to EN 438 standards.",
     image: "/images/products/kenessta-exterior-hpl.jpg?v=2",
     specifications: [
-      {
-        label: "Brand",
-        value: "KENESSTA HPL Exterior — Premium Exterior Cladding",
-      },
       {
         label: "Standard Sheet Size",
         value: "8ft x 4ft and 10ft x 4ft (customized length available on special request)",
@@ -1582,7 +1578,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
     specTables: [
       {
-        title: "KENESSTA Exterior HPL — Technical Properties (as per EN 438-6)",
+        title: "Exterior HPL — Technical Properties (as per EN 438-6)",
         headers: ["Property", "Test Method", "Unit", "Result"],
         rows: [
           ["Density", "EN ISO 1183", "g/cm³", "≥ 1.35"],
@@ -1615,13 +1611,13 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
     downloads: [
       {
-        label: "KENESSTA Exterior HPL Catalogue",
+        label: "Exterior HPL Catalogue",
         fileUrl: "/kenessta-exterior-hpl-catalogue.pdf",
         fileSize: "2.0 MB",
         fileType: "PDF",
       },
       {
-        label: "KENESSTA Sample Sequence",
+        label: "Design Sample Sequence",
         fileUrl: "/kenessta-sample-sequence.pdf",
         fileSize: "1.4 MB",
         fileType: "PDF",

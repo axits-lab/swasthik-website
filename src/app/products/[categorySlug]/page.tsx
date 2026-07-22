@@ -23,16 +23,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!category) return { title: "Product Not Found" };
 
   const prefix = category.titlePrefix ?? "Stainless Steel";
+  const prefixedName = prefix ? `${prefix} ${category.name}` : category.name;
   const gradesLine =
     category.titlePrefix === undefined
       ? " Available in SS 304, 316, 316L and other grades."
       : "";
   return buildPageMetadata({
-    title: `${category.name} | ${prefix} ${category.name} Suppliers`,
+    title: `${category.name} | ${prefixedName} Suppliers`,
     description: `${category.description}${gradesLine} ISO 9001:2015 certified. Swastik Metal Industries, Coimbatore.`,
     keywords: [
       category.name,
-      `${prefix.toLowerCase()} ${category.name.toLowerCase()}`,
+      prefixedName.toLowerCase(),
       `${category.name.toLowerCase()} manufacturer`,
       `${category.name.toLowerCase()} supplier Coimbatore`,
     ],

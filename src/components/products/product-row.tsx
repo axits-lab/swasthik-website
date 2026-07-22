@@ -36,7 +36,9 @@ export default function ProductRow({ product, index }: ProductRowProps) {
         <div className="py-8 md:py-10">
           {/* Large Product Title */}
           <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold text-gray-900 dark:text-white leading-tight mb-2">
-            {product.titlePrefix ?? "Stainless Steel"}{" "}
+            {(product.titlePrefix ?? "Stainless Steel") && (
+              <>{product.titlePrefix ?? "Stainless Steel"} </>
+            )}
             <span className="text-[#E85D26]">{product.name}</span>
           </h2>
           <p className="text-sm text-[#E85D26] font-semibold uppercase tracking-wider mb-6">
