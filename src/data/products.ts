@@ -1544,7 +1544,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Premium KENESSTA HPL Exterior cladding — UV resistant, weather proof high pressure laminate sheets in 13 natural wood-grain designs for facades, balconies, gates, ceilings, and elevations.",
     detailedDescription:
       "KENESSTA HPL Exterior is a premium collection of High Pressure Laminates (HPL) engineered for life-long beauty and elegance — the architects' first choice for exterior cladding. Sheets are available in 8ft x 4ft and 10ft x 4ft sizes (customized lengths on special request) in thicknesses from 3mm to 25mm, across 13 natural wood-grain designs (AI-611 to AI-623). Backed by a 30+ years trusted brand, KENESSTA HPL is 100% maintenance free, UV resistant, weather resistant, bacteria free, termite & fungus proof, and easy to install. Also available in FR (Fire Retardant) grade with a special core consisting of minimum 70% non-combustible minerals, tested to EN 438 standards.",
-    image: "/images/products/kenessta-exterior-hpl.jpg",
+    image: "/images/products/kenessta-exterior-hpl.jpg?v=2",
     specifications: [
       {
         label: "Brand",
