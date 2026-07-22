@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, MessageSquarePlus, ZoomIn, ShieldCheck, Phone } from "lucide-react";
+import { ArrowRight, MessageSquarePlus, ZoomIn, ShieldCheck, Phone, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ProductCategory } from "@/data/products";
 import InquiryModal from "./inquiry-modal";
@@ -36,7 +36,7 @@ export default function ProductRow({ product, index }: ProductRowProps) {
         <div className="py-8 md:py-10">
           {/* Large Product Title */}
           <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold text-gray-900 dark:text-white leading-tight mb-2">
-            Stainless Steel{" "}
+            {product.titlePrefix ?? "Stainless Steel"}{" "}
             <span className="text-[#E85D26]">{product.name}</span>
           </h2>
           <p className="text-sm text-[#E85D26] font-semibold uppercase tracking-wider mb-6">
@@ -115,6 +115,20 @@ export default function ProductRow({ product, index }: ProductRowProps) {
                   <Phone size={15} />
                   Call: +91 76660 05007
                 </a>
+                {product.downloads?.map((doc) => (
+                  <a
+                    key={doc.fileUrl}
+                    href={doc.fileUrl}
+                    download
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm border-2 border-gray-300 dark:border-white/20 text-gray-700 dark:text-white/80 text-sm font-bold hover:border-[#E85D26] hover:text-[#E85D26] transition-colors cursor-pointer"
+                  >
+                    <Download size={15} />
+                    {doc.label}
+                    <span className="text-[11px] font-semibold text-gray-400 dark:text-white/40">
+                      {doc.fileType} · {doc.fileSize}
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>

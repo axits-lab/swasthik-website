@@ -18,17 +18,27 @@ export interface SpecTable {
   rows: string[][];
 }
 
+export interface ProductDownload {
+  label: string;
+  fileUrl: string;
+  fileSize: string;
+  fileType: string;
+}
+
 export interface ProductCategory {
   id: string;
   slug: string;
   name: string;
   shortName: string;
+  /** Prefix shown before the product name in the page title. Defaults to "Stainless Steel". */
+  titlePrefix?: string;
   description: string;
   detailedDescription?: string;
   image: string;
   specifications: ProductSpec[];
   subProducts?: SubProduct[];
   specTables?: SpecTable[];
+  downloads?: ProductDownload[];
 }
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
@@ -1521,6 +1531,101 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       { id: "graphite-gasket", name: "Graphite Gaskets", image: "/images/products/sub/graphite-gasket.jpg" },
       { id: "ptfe-gasket", name: "PTFE Gaskets", image: "/images/products/sub/ptfe-gasket.jpg" },
       { id: "valve-stem-packing", name: "Valve Stem Packing", image: "/images/products/sub/valve-stem-packing.jpg" },
+    ],
+  },
+  // ── 33. Exterior HPL Cladding (KENESSTA) ───
+  {
+    id: "exterior-hpl-cladding",
+    slug: "exterior-hpl-cladding",
+    name: "Exterior HPL Cladding",
+    shortName: "HPL Cladding",
+    titlePrefix: "KENESSTA",
+    description:
+      "Premium KENESSTA HPL Exterior cladding — UV resistant, weather proof high pressure laminate sheets in 13 natural wood-grain designs for facades, balconies, gates, ceilings, and elevations.",
+    detailedDescription:
+      "KENESSTA HPL Exterior is a premium collection of High Pressure Laminates (HPL) engineered for life-long beauty and elegance — the architects' first choice for exterior cladding. Sheets are available in 8ft x 4ft and 10ft x 4ft sizes (customized lengths on special request) in thicknesses from 3mm to 25mm, across 13 natural wood-grain designs (AI-611 to AI-623). Backed by a 30+ years trusted brand, KENESSTA HPL is 100% maintenance free, UV resistant, weather resistant, bacteria free, termite & fungus proof, and easy to install. Also available in FR (Fire Retardant) grade with a special core consisting of minimum 70% non-combustible minerals, tested to EN 438 standards.",
+    image: "/images/products/kenessta-exterior-hpl.jpg",
+    specifications: [
+      {
+        label: "Brand",
+        value: "KENESSTA HPL Exterior — Premium Exterior Cladding",
+      },
+      {
+        label: "Standard Sheet Size",
+        value: "8ft x 4ft and 10ft x 4ft (customized length available on special request)",
+      },
+      { label: "Thickness", value: "3mm to 25mm" },
+      {
+        label: "Grades",
+        value: "Standard Grade & FR (Fire Retardant) Grade — FR core with minimum 70% non-combustible minerals",
+      },
+      {
+        label: "Designs",
+        value: "13 natural wood-grain designs: AI-611 to AI-623",
+      },
+      {
+        label: "Key Features",
+        value: "Long Life Durability, 100% Maintenance Free, UV Resistant, Weather Resistant, Bacteria Free, Termite & Fungus Proof, Easy to Install, 30+ Years Trusted Brand",
+      },
+      {
+        label: "Applications",
+        value: "Balcony Cladding, Outdoor Cladding, Ceiling Cladding, Gate Elevation, Canopy Elevation, Pillars Elevation",
+      },
+      {
+        label: "Fixing Method",
+        value: "Aluminium section 25mm x 50mm x 1.6mm with aluminium angle cleat 19mm x 19mm x 2mm, rowel plug 25mm, powder-coated SS star-headed rivets, 3-6mm gap between panels",
+      },
+      {
+        label: "Standards",
+        value: "Tested as per EN 438 series | Fire Reaction Classification per EN 13501 | Formaldehyde Release Class E1",
+      },
+    ],
+    specTables: [
+      {
+        title: "KENESSTA Exterior HPL — Technical Properties (as per EN 438-6)",
+        headers: ["Property", "Test Method", "Unit", "Result"],
+        rows: [
+          ["Density", "EN ISO 1183", "g/cm³", "≥ 1.35"],
+          ["Flexural Modulus", "EN ISO 178", "MPa", "≥ 9000"],
+          ["Flexural Strength", "EN ISO 178", "MPa", "≥ 80"],
+          ["Resistance to Impact (large diameter ball, T ≥ 6mm)", "EN 438-2.21", "mm (drop height)", "≥ 1800"],
+          ["Resistance to Wet Conditions (appearance)", "EN 438-2.15", "Rating", "≥ 4"],
+          ["Dimensional Stability at Elevated Temperature (T ≥ 5mm)", "EN 438-2.17", "%", "≤ 0.60"],
+          ["Resistance to Climatic Shock (appearance)", "EN 438-2.19", "Rating", "≥ 4"],
+          ["Resistance to Artificial Weathering (contrast)", "EN 438-2.29", "Grey scale rating", "≥ 3"],
+          ["Fire Reaction Classification (T ≥ 10mm)", "EN 13501", "Rating", "B - s1, d0"],
+          ["Release of Formaldehyde", "EN 438-7.4.11.1", "Class", "E1"],
+        ],
+      },
+    ],
+    subProducts: [
+      { id: "kenessta-ai-611", name: "AI-611", image: "/images/products/sub/kenessta-ai-611.jpg" },
+      { id: "kenessta-ai-612", name: "AI-612", image: "/images/products/sub/kenessta-ai-612.jpg" },
+      { id: "kenessta-ai-613", name: "AI-613", image: "/images/products/sub/kenessta-ai-613.jpg" },
+      { id: "kenessta-ai-614", name: "AI-614", image: "/images/products/sub/kenessta-ai-614.jpg" },
+      { id: "kenessta-ai-615", name: "AI-615", image: "/images/products/sub/kenessta-ai-615.jpg" },
+      { id: "kenessta-ai-616", name: "AI-616", image: "/images/products/sub/kenessta-ai-616.jpg" },
+      { id: "kenessta-ai-617", name: "AI-617", image: "/images/products/sub/kenessta-ai-617.jpg" },
+      { id: "kenessta-ai-618", name: "AI-618", image: "/images/products/sub/kenessta-ai-618.jpg" },
+      { id: "kenessta-ai-619", name: "AI-619", image: "/images/products/sub/kenessta-ai-619.jpg" },
+      { id: "kenessta-ai-620", name: "AI-620", image: "/images/products/sub/kenessta-ai-620.jpg" },
+      { id: "kenessta-ai-621", name: "AI-621", image: "/images/products/sub/kenessta-ai-621.jpg" },
+      { id: "kenessta-ai-622", name: "AI-622", image: "/images/products/sub/kenessta-ai-622.jpg" },
+      { id: "kenessta-ai-623", name: "AI-623", image: "/images/products/sub/kenessta-ai-623.jpg" },
+    ],
+    downloads: [
+      {
+        label: "KENESSTA Exterior HPL Catalogue",
+        fileUrl: "/kenessta-exterior-hpl-catalogue.pdf",
+        fileSize: "2.0 MB",
+        fileType: "PDF",
+      },
+      {
+        label: "KENESSTA Sample Sequence",
+        fileUrl: "/kenessta-sample-sequence.pdf",
+        fileSize: "1.4 MB",
+        fileType: "PDF",
+      },
     ],
   },
 ];

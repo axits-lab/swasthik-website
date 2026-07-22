@@ -33,6 +33,28 @@ export const DOWNLOADS: DownloadItem[] = [
     icon: FileText,
   },
   {
+    id: "kenessta-catalogue",
+    title: "KENESSTA Exterior HPL Catalogue",
+    description:
+      "Premium exterior HPL cladding catalogue — 13 wood-grain designs (AI-611 to AI-623), applications, dimensions, fixing methods, and FR grade details.",
+    category: "catalogue",
+    fileUrl: "/kenessta-exterior-hpl-catalogue.pdf",
+    fileSize: "2.0 MB",
+    fileType: "PDF",
+    icon: FileText,
+  },
+  {
+    id: "kenessta-sample-sequence",
+    title: "KENESSTA Sample Sequence",
+    description:
+      "Sample sequence book for the KENESSTA Exterior HPL range with high-resolution design swatches.",
+    category: "catalogue",
+    fileUrl: "/kenessta-sample-sequence.pdf",
+    fileSize: "1.4 MB",
+    fileType: "PDF",
+    icon: FileText,
+  },
+  {
     id: "pipe-spec",
     title: "Pipe & Tubes Specification Sheet",
     description:

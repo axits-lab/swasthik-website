@@ -22,12 +22,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category = getCategoryBySlug(categorySlug);
   if (!category) return { title: "Product Not Found" };
 
+  const prefix = category.titlePrefix ?? "Stainless Steel";
+  const gradesLine =
+    category.titlePrefix === undefined
+      ? " Available in SS 304, 316, 316L and other grades."
+      : "";
   return buildPageMetadata({
-    title: `${category.name} | Stainless Steel ${category.name} Suppliers`,
-    description: `${category.description} Available in SS 304, 316, 316L and other grades. ISO 9001:2015 certified. Swastik Metal Industries, Coimbatore.`,
+    title: `${category.name} | ${prefix} ${category.name} Suppliers`,
+    description: `${category.description}${gradesLine} ISO 9001:2015 certified. Swastik Metal Industries, Coimbatore.`,
     keywords: [
       category.name,
-      `stainless steel ${category.name.toLowerCase()}`,
+      `${prefix.toLowerCase()} ${category.name.toLowerCase()}`,
       `${category.name.toLowerCase()} manufacturer`,
       `${category.name.toLowerCase()} supplier Coimbatore`,
     ],

@@ -36,6 +36,7 @@ import {
   Fence,
   Grid2x2,
   Package,
+  PanelsTopLeft,
 } from "lucide-react";
 
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
@@ -71,6 +72,7 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
   "commercial-railings": Fence,
   "ss-grating": Grid2x2,
   gaskets: Package,
+  "exterior-hpl-cladding": PanelsTopLeft,
 };
 
 export default function CategorySidebar() {
