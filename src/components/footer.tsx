@@ -354,7 +354,7 @@ export default function Footer() {
             <p className="text-[11px] text-white/20">
               An{" "}
               <a
-                href="https://earthclique.com"
+                href="https://wa.me/918755572898"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/35 hover:text-[#E85D26] transition-colors font-medium"
